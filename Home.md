@@ -4,6 +4,49 @@ To be completed. See also the old [repo](http://code.google.com/p/bioinformatics
 
 # Examples
 
+![](https://github.com/dariober/genomeGraphs/blob/master/figures/CP001509.3_1069200_1069500.jpg)
+
+Code:
+
+    genomeGraphs -i ecoli.gc.bedGraph aln1.bam aln2.bam \
+        -b gaps.bed \
+        -vh 1 2 2 \
+        --ymin indiv 0 0 \
+        --col_track NA dodgerblue4 skyblue \
+        --col_track_rev NA \
+        --col_line grey60 NA NA \
+        --lwd 2 \
+        -s 5000 \
+        --ylab '% GC' 'Read count' 'Read count' \
+        --names ''  'PCR-BS' 'REBUiLT' \
+        --col_mark NA
+
+Some options explained:
+
+**`-i`** Includes one bedgraph file, recognized by the extension, and two bam files. The bedgraph file is plotted as profile.
+
+**`-b`** Bed intervals to plot, only one shown in the figure above.
+
+**`-vh 1 2 2`** Make the second and third track twice as high as the first (10 20 20 would have been the same).
+
+**`--ymin indiv 0 0`** Lower limit for the y-axes. Set the first track to its minimum, the other two tracks set to 0.
+
+**`--col_track NA dodgerblue4 skyblue`** Colour to fill in the tracks: First track is not filled (NA)
+
+**`--col_track_rev`** Colour for reverse read: NA
+
+**`--col_line grey60 NA NA`** Colour for the line bordering the profiles: grey for the first track, no line for the others.
+
+**`--lwd 2`** Line width of the bordering line. 2 makes it more visible than the default 1.
+
+**`-s 5000`** Extend each feature in the input bed intervals by 5000 bp left and right.
+
+**`--ylab '% GC' 'Read count' 'Read count'`** Labels for y-axes
+ 
+**`--names '' 'PCR-BS' 'REBUiLT'`** Names for each track. First track has no name.
+  
+**`--col_mark NA`** Do not mark where the input bed features are.
+
 ![](https://github.com/dariober/genomeGraphs/blob/master/figures/chr18_702863_703208.png)
 
 This figure created with:
