@@ -6,7 +6,7 @@ To be completed. See also the old [repo](http://code.google.com/p/bioinformatics
 
 ![](https://github.com/dariober/genomeGraphs/blob/master/figures/CP001509.3_1069200_1069500.jpg)
 
-Code:
+**Code**:
 
     genomeGraphs -i ecoli.gc.bedGraph aln1.bam aln2.bam \
         -b gaps.bed \
@@ -21,7 +21,7 @@ Code:
         --names ''  'PCR-BS' 'REBUiLT' \
         --col_mark NA
 
-Some options explained:
+**Options explained:**
 
 **`-i`** Includes one bedgraph file, recognized by the extension, and two bam files. The bedgraph file is plotted as profile.
 
