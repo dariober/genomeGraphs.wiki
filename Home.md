@@ -2,6 +2,8 @@
 
 To be completed. See also the old [repo](http://code.google.com/p/bioinformatics-misc/wiki/coverage_screenshots_docs)
 
+Useful tips here.
+
 # Examples
 
 ![](https://github.com/dariober/genomeGraphs/blob/master/figures/CP001509.3_1069200_1069500.jpg)
@@ -58,3 +60,21 @@ This figure created with:
         --col_line NA
 
 The genomic interval in bed format is read from `stdin` instead of from file. The input bam files are captured by wild card expansion. Since only two colours (red and blue) are given, these are recycled for the 5 tracks. The output file is going to be `chr18_702863_703208.pdf` and it is in pdf format.
+
+# Useful tips
+
+Parallelise execution. If you have several intervals you can execute them in parallel and then optionally merge the pdf files. 
+* Create a script for each interval
+* Run each script via `xargs` or `bsub` or something. `-P` in `xargs` allows a maximum number of processes to be run at the same time.
+* _Optional_ Concatenate pdf output
+
+
+    i=1
+    cat regions.bed | while read line 
+    do
+    echo "echo $line | genomeGraphs -b - -i *.bam" > gg.$i.tmp.sh
+    i=$((i+1))
+    done
+    ls gg*.tmp.sh | xargs -P 10 -n 1 bash & rm gg*.tmp.sh
+    gs -dBATCH -dNOPAUSE -q -sDEVICE=pdfwrite -sOutputFile=../output.pdf *.pdf
+
