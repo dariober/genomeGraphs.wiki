@@ -63,11 +63,9 @@ The genomic interval in bed format is read from `stdin` instead of from file. Th
 
 # Useful tips
 
-Parallelise execution. If you have several intervals you can execute them in parallel and then optionally merge the pdf files. 
-* Create a script for each interval
-* Run each script via `xargs` or `bsub` or something. `-P` in `xargs` allows a maximum number of processes to be run at the same time.
-* _Optional_ Concatenate pdf output
+## Parallel processing 
 
+If you have several intervals you can execute them in parallel and then optionally merge the pdf files. 
 
     i=1
     cat regions.bed | while read line 
@@ -78,3 +76,9 @@ Parallelise execution. If you have several intervals you can execute them in par
     ls gg*.tmp.sh | xargs -P 10 -n 1 bash & rm gg*.tmp.sh
     gs -dBATCH -dNOPAUSE -q -sDEVICE=pdfwrite -sOutputFile=../output.pdf *.pdf
 
+* Create a script for each interval
+* Run each script via `xargs` or `bsub` or something. `-P` in `xargs` allows a maximum number of processes to be run at the same time.
+* _Optional_ Concatenate pdf output
+
+
+done
