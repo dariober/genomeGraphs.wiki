@@ -73,7 +73,7 @@ If you have several intervals you can execute them in parallel and then optional
     echo "echo $line | genomeGraphs -b - -i *.bam" > gg.$i.tmp.sh
     i=$((i+1))
     done
-    ls gg*.tmp.sh | xargs -P 10 -n 1 bash & rm gg*.tmp.sh
+    ls gg*.tmp.sh | xargs -P 10 -n 1 bash && rm gg*.tmp.sh
     gs -dBATCH -dNOPAUSE -q -sDEVICE=pdfwrite -sOutputFile=../output.pdf *.pdf
 
 * Create a script for each interval
